@@ -1,7 +1,10 @@
 export enum ObjectType  {
   hotel="Отель",
   restaurant= "Ресторан",
-  spa = "СПА и релакс",
   entertainment= "Развлечения",
+  nature = "Природа",
   culture= "Культура",
+  architecture = "Архитектура",
+  spa = "СПА и релакс",
+
 }

@@ -17,6 +17,7 @@
   font-family: OnestRegular;
   src: url("../public/fonts/Onest-Regular.ttf");
 }
+
 @font-face {
   font-family: OnestBold;
   src: url("../public/fonts/Onest-Bold.ttf");
@@ -39,3 +40,38 @@ body {
 button {
   cursor: pointer;
 }
+
+.tooltip {
+  position: fixed;
+  text-align: center;
+  background: #404141;
+  font-family: OnestRegular, sans-serif;
+  font-size: 14px;
+  line-height: 120%;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 4px;
+  z-index: 1000;
+  width: max-content;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    transform: translateX(-50%);
+
+    border-style: solid;
+    border-width: 0 11px 13px 11px;
+    border-color: transparent transparent #404141 transparent;
+
+
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .tooltip {
+    font-size: 12px;
+  }
+}
+

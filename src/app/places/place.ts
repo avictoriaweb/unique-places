@@ -8,7 +8,7 @@ export type Place = {
   city:string;
   country:string;
   rating:number;
-  price?:string;
+  price:number;
   tags:string[];
   shortDescription:string;
   description:string;

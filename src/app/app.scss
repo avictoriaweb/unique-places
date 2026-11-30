@@ -261,6 +261,32 @@ main {
             }
           }
         }
+        .articles-empty{
+          grid-column: 1 / -1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          margin-top: 60px;
+          margin-bottom: 30px;
+          .articles-empty-title{
+            font-family: OnestSemiBold, sans-serif;
+            font-size: 40px;
+            line-height: 120%;
+            color: #404141;
+            font-weight: 600;
+            margin-top: 32px;
+            margin-bottom: 16px;
+          }
+          .articles-empty-text{
+            font-family: OnestLight, sans-serif;
+            font-size: 25px;
+            color: #222727;
+            font-weight: 300;
+            line-height: 120%;
+
+          }
+        }
 
         @media (max-width: 1024px) {
           grid-template-columns: repeat(2, minmax(0, 383px));
