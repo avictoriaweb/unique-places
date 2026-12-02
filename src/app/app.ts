@@ -1,10 +1,10 @@
-import { Component, signal, computed, effect, ViewChild } from '@angular/core';
-import { Place } from './places/place';
-import { ObjectType } from './places/objectType.type';
+import { Component, signal, computed, effect, ViewChild, WritableSignal, Signal } from '@angular/core';
+import { PlaceType } from './places/types/place.type';
+import { PlaceCategoryType } from './places/types/place-category.type';
 import { PlaceCard } from './places/place-card/place-card';
 import { PlacePopupCard } from './places/place-popup-card/place-popup-card';
 import { TooltipDirective } from './shared/tooltip';
-import { PlaceTypePipe } from './places/place-type-pipe';
+import { PlaceTypePipe } from './places/pipes/place-type-pipe';
 
 @Component({
   selector: 'app-root',
@@ -14,14 +14,14 @@ import { PlaceTypePipe } from './places/place-type-pipe';
 })
 export class App {
   @ViewChild(PlacePopupCard) placeDetails?: PlacePopupCard;
-  private readonly favouritesStorageKey = 'unique-places-storage-key';
+  private readonly favouritesStorageKey:string = 'unique-places-storage-key';
 
-  places = signal<Place[]>([
+  places:WritableSignal<PlaceType[]> = signal<PlaceType[]>([
     {
       id: 1,
       imageUrl: '/images/objects/place-01.png',
       name: 'Aegean Hideaway',
-      type: ObjectType.hotel,
+      type: PlaceCategoryType.hotel,
       city: 'Имеровигли',
       country: 'Греция',
       rating: 5.0,
@@ -36,7 +36,7 @@ export class App {
       id: 2,
       imageUrl: '/images/objects/place-02.png',
       name: 'Aqua Vista',
-      type: ObjectType.restaurant,
+      type: PlaceCategoryType.restaurant,
       city: 'Мале',
       country: 'Мальдивы',
       rating: 4.9,
@@ -51,7 +51,7 @@ export class App {
       id: 3,
       imageUrl: '/images/objects/place-03.png',
       name: 'Mist Springs',
-      type: ObjectType.spa,
+      type: PlaceCategoryType.spa,
       city: 'Хаконе',
       country: 'Япония',
       rating: 4.7,
@@ -66,7 +66,7 @@ export class App {
       id: 4,
       imageUrl: '/images/objects/place-04.png',
       name: 'Skyline Cinema',
-      type: ObjectType.entertainment,
+      type: PlaceCategoryType.entertainment,
       city: 'Дубай',
       country: 'ОАЭ',
       rating: 4.4,
@@ -81,7 +81,7 @@ export class App {
       id: 5,
       imageUrl: '/images/objects/place-05.png',
       name: 'Echoes of Stone',
-      type: ObjectType.culture,
+      type: PlaceCategoryType.culture,
       city: 'Матера',
       country: 'Италия',
       rating: 4.9,
@@ -96,7 +96,7 @@ export class App {
       id: 6,
       imageUrl: '/images/objects/place-06.png',
       name: 'Aurora Glass Lodge',
-      type: ObjectType.hotel,
+      type: PlaceCategoryType.hotel,
       city: 'Рованиеми',
       country: 'Финляндия',
       rating: 4.8,
@@ -109,16 +109,16 @@ export class App {
     },
   ]);
 
-  favourites = signal<number[]>([]);
+  favourites: WritableSignal<number[]> = signal<number[]>([]);
 
-  articlesFilterCategories = Object.values(ObjectType);
+  articlesFilterCategories: PlaceCategoryType[] = Object.values(PlaceCategoryType);
 
-  selectedCategory = signal<ObjectType | null>(null);
-  selectedPlace = signal<Place | null>(null);
+  selectedCategory:WritableSignal<PlaceCategoryType  | null> = signal<PlaceCategoryType  | null>(null);
+  selectedPlace:WritableSignal<PlaceType | null> = signal<PlaceType | null>(null);
 
-  filteredPlaces = computed(() => {
-    const currentCategory = this.selectedCategory();
-    const allPlaces = this.places();
+  filteredPlaces: Signal<PlaceType[]> = computed(() => {
+    const currentCategory:string | null = this.selectedCategory();
+    const allPlaces:PlaceType[] = this.places();
 
     if (!currentCategory) {
       return allPlaces;
@@ -127,12 +127,12 @@ export class App {
     return allPlaces.filter((place) => place.type === currentCategory);
   });
 
-  favouritesCount = computed(() => this.favourites().length);
+  favouritesCount: Signal<number> = computed(() => this.favourites().length);
 
   constructor() {
-    const savedFavourites = localStorage.getItem(this.favouritesStorageKey);
+    const savedFavourites: string | null = localStorage.getItem(this.favouritesStorageKey);
     if (savedFavourites) {
-      const favourites: [number] = JSON.parse(savedFavourites);
+      const favourites: number[] = JSON.parse(savedFavourites);
       this.favourites.set(favourites);
     }
 
@@ -141,12 +141,12 @@ export class App {
     });
   }
 
-  selectCategory(category: ObjectType | null): void {
+  selectCategory(category: PlaceCategoryType  | null): void {
     this.selectedCategory.set(category);
   }
 
-  toggleFavouritePlace(placeToToggle: Place) {
-    const id = placeToToggle.id;
+  toggleFavouritePlace(placeToToggle: PlaceType) : void{
+    const id: number = placeToToggle.id;
 
     this.favourites.update((currentIds) =>
       currentIds.includes(id) ? currentIds.filter((item) => item !== id) : [...currentIds, id],
@@ -155,7 +155,7 @@ export class App {
   isFavourite(placeId: number): boolean {
     return this.favourites().includes(placeId);
   }
-  toggleDescription(place: Place) {
+  toggleDescription(place: PlaceType):void {
     if (this.selectedPlace()?.id === place.id) {
       this.placeDetails?.highlightPanel();
     } else {

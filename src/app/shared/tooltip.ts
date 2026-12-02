@@ -1,4 +1,4 @@
-import { Directive, ElementRef, inject, input, OnDestroy, Renderer2 } from '@angular/core';
+import { Directive, ElementRef, inject, input, InputSignal, OnDestroy, Renderer2 } from '@angular/core';
 
 @Directive({
   selector: '[appTooltip]',
@@ -9,13 +9,13 @@ import { Directive, ElementRef, inject, input, OnDestroy, Renderer2 } from '@ang
   },
 })
 export class TooltipDirective implements OnDestroy {
-  private element = inject(ElementRef<HTMLElement>);
-  private renderer = inject(Renderer2);
+  private element:ElementRef = inject(ElementRef<HTMLElement>);
+  private renderer:Renderer2 = inject(Renderer2);
   private tooltip: HTMLElement | null = null;
 
-  tooltipText = input('', { alias: 'appTooltip' });
+  tooltipText:InputSignal<string> = input('', { alias: 'appTooltip' });
 
-  show() {
+  show():void {
     if (!this.tooltipText()) {
       return;
     }
@@ -25,12 +25,12 @@ export class TooltipDirective implements OnDestroy {
     this.renderer.addClass(this.tooltip, 'tooltip');
     this.renderer.appendChild(document.body, this.tooltip);
 
-    const rect = this.element.nativeElement.getBoundingClientRect();
+    const rect: DOMRect = this.element.nativeElement.getBoundingClientRect();
 
-    const buttonCenterX = rect.left + rect.width / 2;
-    const tooltipRightEdge = buttonCenterX + 20;
-    const right = window.innerWidth - tooltipRightEdge;
-    const top = rect.bottom + 17;
+    const buttonCenterX:number = rect.left + rect.width / 2;
+    const tooltipRightEdge:number = buttonCenterX + 20;
+    const right:number = window.innerWidth - tooltipRightEdge;
+    const top:number = rect.bottom + 17;
 
     this.renderer.setStyle(this.tooltip, 'top', `${top}px`);
     this.renderer.setStyle(this.tooltip, 'right', `${right}px`);
@@ -38,14 +38,14 @@ export class TooltipDirective implements OnDestroy {
 
   }
 
-  hide() {
+  hide():void {
     if (this.tooltip) {
       this.renderer.removeChild(document.body, this.tooltip);
       this.tooltip = null;
     }
   }
 
-  ngOnDestroy() {
+  ngOnDestroy():void {
     this.hide();
   }
 }

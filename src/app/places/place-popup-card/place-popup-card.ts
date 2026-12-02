@@ -1,8 +1,8 @@
-import { Component, ElementRef, input, output, ViewChild } from '@angular/core';
-import { Place } from '../place';
-import { PlacePricePipe } from '../place-price-pipe';
-import { PlaceRatingPipe } from '../place-rating-pipe';
-import { PlaceTagPipe } from '../place-tag-pipe';
+import { Component, ElementRef, input, InputSignal, output, OutputEmitterRef, ViewChild } from '@angular/core';
+import { PlaceType } from '../types/place.type';
+import { PlacePricePipe } from '../pipes/place-price-pipe';
+import { PlaceRatingPipe } from '../pipes/place-rating-pipe';
+import { PlaceTagPipe } from '../pipes/place-tag-pipe';
 import { TooltipDirective } from '../../shared/tooltip';
 
 @Component({
@@ -12,21 +12,20 @@ import { TooltipDirective } from '../../shared/tooltip';
   templateUrl: './place-popup-card.html',
 })
 export class PlacePopupCard {
-  place = input.required<Place>();
-  isFavourite = input<boolean>(false);
+  place:InputSignal<PlaceType> = input.required<PlaceType>();
+  isFavourite:InputSignal<boolean> = input<boolean>(false);
 
-  constructor(public elementRef: ElementRef) {}
 
-  toggledFavourite = output<Place>({ alias: 'toggleFavouritePlace' });
-  close = output<void>();
+  toggledFavourite:OutputEmitterRef<PlaceType> = output<PlaceType>({ alias: 'toggleFavouritePlace' });
+  close:OutputEmitterRef<void> = output<void>();
   @ViewChild('popup') popup!: ElementRef<HTMLElement>;
 
-  toggleFavourite(event: Event) {
+  toggleFavourite(event: Event):void {
     event.stopPropagation();
     if (this.place()) this.toggledFavourite.emit(this.place()!);
   }
 
-  highlightPanel() {
+  highlightPanel():void {
     this.popup.nativeElement.animate(
       [{ background: 'initial' }, { background: '#554874' }, { background: 'initial' }],
       {
@@ -36,7 +35,7 @@ export class PlacePopupCard {
     );
   }
 
-  closePopup() {
+  closePopup():void {
     this.close.emit();
   }
 }

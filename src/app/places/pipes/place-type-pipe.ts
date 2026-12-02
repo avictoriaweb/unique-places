@@ -1,44 +1,44 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { ObjectType } from './objectType.type';
+import { PlaceCategoryType } from '../types/place-category.type';
 
 @Pipe({
   name: 'placeType',
 })
 export class PlaceTypePipe implements PipeTransform {
-  transform(value: ObjectType, isPlural = true): string {
+  transform(value: PlaceCategoryType, isPlural = true): string {
     if (isPlural) {
       switch (value) {
-        case ObjectType.hotel:
+        case PlaceCategoryType.hotel:
           return 'Отели';
-        case ObjectType.restaurant:
+        case PlaceCategoryType.restaurant:
           return 'Рестораны';
-        case ObjectType.entertainment:
+        case PlaceCategoryType.entertainment:
           return 'Развлечения';
-        case ObjectType.nature:
+        case PlaceCategoryType.nature:
           return 'Природа';
-        case ObjectType.culture:
+        case PlaceCategoryType.culture:
           return 'Культура';
-        case ObjectType.architecture:
+        case PlaceCategoryType.architecture:
           return 'Архитектура';
-        case ObjectType.spa:
+        case PlaceCategoryType.spa:
           return 'СПА и релакс';
         default: return '';
       }
     }else {
       switch (value) {
-        case ObjectType.hotel:
+        case PlaceCategoryType.hotel:
           return 'Отель';
-        case ObjectType.restaurant:
+        case PlaceCategoryType.restaurant:
           return 'Ресторан';
-        case ObjectType.entertainment:
+        case PlaceCategoryType.entertainment:
           return 'Развлечения';
-        case ObjectType.nature:
+        case PlaceCategoryType.nature:
           return 'Природа';
-        case ObjectType.culture:
+        case PlaceCategoryType.culture:
           return 'Культура';
-        case ObjectType.architecture:
+        case PlaceCategoryType.architecture:
           return 'Архитектура';
-        case ObjectType.spa:
+        case PlaceCategoryType.spa:
           return 'СПА и релакс';
         default: return '';
       }

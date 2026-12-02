@@ -1,4 +1,4 @@
-export enum ObjectType  {
+export enum PlaceCategoryType  {
   hotel="Отель",
   restaurant= "Ресторан",
   entertainment= "Развлечения",

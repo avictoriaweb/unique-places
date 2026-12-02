@@ -1,8 +1,8 @@
-import { Component, input, output } from '@angular/core';
-import { Place } from '../place';
-import { PlacePricePipe } from '../place-price-pipe';
-import { PlaceRatingPipe } from '../place-rating-pipe';
-import { PlaceTagPipe } from '../place-tag-pipe';
+import { Component, input, InputSignal, output, OutputEmitterRef } from '@angular/core';
+import { PlaceType } from '../types/place.type';
+import { PlacePricePipe } from '../pipes/place-price-pipe';
+import { PlaceRatingPipe } from '../pipes/place-rating-pipe';
+import { PlaceTagPipe } from '../pipes/place-tag-pipe';
 import { TooltipDirective } from '../../shared/tooltip';
 
 @Component({
@@ -12,15 +12,15 @@ import { TooltipDirective } from '../../shared/tooltip';
   templateUrl: './place-card.html',
 })
 export class PlaceCard {
-  place = input.required<Place>();
-  isFavourite = input<boolean>(false);
-  toggledFavourite = output<Place>({ alias: 'toggleFavouritePlace' });
-  toggledDescription = output<Place>({ alias: 'toggleDescription' });
-  toggleDescription(place: Place) {
+  place: InputSignal<PlaceType> = input.required<PlaceType>();
+  isFavourite: InputSignal<boolean> = input<boolean>(false);
+  toggledFavourite:OutputEmitterRef<PlaceType> = output<PlaceType>({ alias: 'toggleFavouritePlace' });
+  toggledDescription:OutputEmitterRef<PlaceType> = output<PlaceType>({ alias: 'toggleDescription' });
+  toggleDescription(place: PlaceType):void {
     place.isExpanded = !place.isExpanded;
     this.toggledDescription.emit(this.place());
   }
-  toggleFavourite(event: Event) {
+  toggleFavourite(event: Event):void {
     event.stopPropagation();
     this.toggledFavourite.emit(this.place());
   }

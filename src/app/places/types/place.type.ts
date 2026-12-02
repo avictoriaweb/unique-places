@@ -1,10 +1,10 @@
-import { ObjectType } from './objectType.type';
+import { PlaceCategoryType } from './place-category.type';
 
-export type Place = {
+export type PlaceType = {
   id:number;
   imageUrl:string;
   name:string;
-  type:ObjectType;
+  type:PlaceCategoryType;
   city:string;
   country:string;
   rating:number;
